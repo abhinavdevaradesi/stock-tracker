@@ -1,9 +1,9 @@
 package com.abhinav.stocktracker.controller;
 
-import com.abhinav.stocktracker.client.StockClient;
+
 import com.abhinav.stocktracker.dto.*;
 import com.abhinav.stocktracker.entity.FavoriteStock;
-import com.abhinav.stocktracker.service.StockService;
+import com.abhinav.stocktracker.service.StockServiceContract;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,14 +19,13 @@ import java.util.stream.Collectors;
 @RequestMapping("/api/v1/stocks")
 public class StockController {
 
-    private final StockService stockService;
-    private final StockClient stockClient;
+    private final StockServiceContract stockService;
     private static final Logger log = LoggerFactory.getLogger(StockController.class);
 
     @Autowired
-    public StockController(StockService stockService, StockClient stockClient) {
+    public StockController(StockServiceContract stockService) {
         this.stockService = stockService;
-        this.stockClient = stockClient;
+
     }
 
     @GetMapping("/")
@@ -69,22 +68,12 @@ public class StockController {
 
     @GetMapping("/{stockSymbol}/history")
     public List<DailyStockResponse> getStockHistory(@PathVariable String stockSymbol, @RequestParam(defaultValue = "30") int days) {
-        StockHistoryResponse response = stockClient.getStockHistory(stockSymbol.toUpperCase());
-        return response.timeSeries().entrySet().stream()
-                .limit(days)
-                .map(entry -> {
-                    var date = entry.getKey();
-                    var daily = entry.getValue();
-                    return new DailyStockResponse(
-                            date,
-                            Double.parseDouble(daily.open()),
-                            Double.parseDouble(daily.close()),
-                            Double.parseDouble(daily.high()),
-                            Double.parseDouble(daily.low()),
-                            Long.parseLong(daily.volume())
-                    );
-                })
-                .collect(Collectors.toList());
+        long startTime = System.currentTimeMillis();
+        List<DailyStockResponse> response = stockService.getHistory(stockSymbol.toUpperCase(),days);
+        long duration = System.currentTimeMillis() - startTime;
+        log.info("GET /{}/history returned in {}ms",stockSymbol.toUpperCase(),duration);
+        return response;
+
     }
 
     @PostMapping("/favorites")
