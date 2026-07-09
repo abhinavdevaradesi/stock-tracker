@@ -1,0 +1,52 @@
+[
+  {
+    "Symbol": "AAPL",
+    "Name": "Apple Inc",
+    "Description": "Apple Inc. designs, manufactures and markets smartphones, computers and wearables.",
+    "Sector": "TECHNOLOGY",
+    "Industry": "Consumer Electronics",
+    "MarketCapitalization": "2750000000000",
+    "PERatio": "28.5",
+    "DividendYield": "0.0044"
+  },
+  {
+    "Symbol": "GOOGL",
+    "Name": "Alphabet Inc",
+    "Description": "Alphabet Inc. provides online advertising services and develops technology products.",
+    "Sector": "TECHNOLOGY",
+    "Industry": "Internet Content & Information",
+    "MarketCapitalization": "1780000000000",
+    "PERatio": "24.3",
+    "DividendYield": "0"
+  },
+  {
+    "Symbol": "MSFT",
+    "Name": "Microsoft Corporation",
+    "Description": "Microsoft Corporation develops, licenses and supports software, services and devices.",
+    "Sector": "TECHNOLOGY",
+    "Industry": "Software—Infrastructure",
+    "MarketCapitalization": "3100000000000",
+    "PERatio": "35.2",
+    "DividendYield": "0.0072"
+  },
+  {
+    "Symbol": "AMZN",
+    "Name": "Amazon.com Inc",
+    "Description": "Amazon.com Inc. engages in retail sales of consumer products and subscriptions.",
+    "Sector": "CONSUMER CYCLICAL",
+    "Industry": "Internet Retail",
+    "MarketCapitalization": "1920000000000",
+    "PERatio": "42.1",
+    "DividendYield": "0"
+  },
+  {
+    "Symbol": "TSLA",
+    "Name": "Tesla Inc",
+    "Description": "Tesla Inc. designs, develops, manufactures and sells electric vehicles and energy systems.",
+    "Sector": "CONSUMER CYCLICAL",
+    "Industry": "Auto Manufacturers",
+    "MarketCapitalization": "790000000000",
+    "PERatio": "65.8",
+    "DividendYield": "0"
+  }
+]

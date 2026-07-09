@@ -1,0 +1,27 @@
+[
+  {
+    "symbol": "AAPL",
+    "price": "274.30",
+    "lastUpdated": "2026-06-29"
+  },
+  {
+    "symbol": "GOOGL",
+    "price": "2810.50",
+    "lastUpdated": "2026-06-29"
+  },
+  {
+    "symbol": "MSFT",
+    "price": "415.75",
+    "lastUpdated": "2026-06-29"
+  },
+  {
+    "symbol": "AMZN",
+    "price": "185.20",
+    "lastUpdated": "2026-06-29"
+  },
+  {
+    "symbol": "TSLA",
+    "price": "248.90",
+    "lastUpdated": "2026-06-29"
+  }
+]

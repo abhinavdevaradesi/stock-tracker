@@ -187,6 +187,38 @@ docker run -e ALPHA_VANTAGE_API_KEY=your_api_key -p 8082:8082 stocktracker
 
 **Important:** The `ALPHA_VANTAGE_API_KEY` must be passed as an environment variable at runtime. The `.env` file won't be copied into the Docker image (it's excluded).
 
+### Mock Mode
+
+Mock mode allows you to run the application locally without an API key, using pre-loaded sample data. This is useful for frontend development and testing without consuming Alpha Vantage API quota.
+
+**To run in mock mode**
+
+```bash
+mvn spring-boot:run -Dspring-boot.run.profiles=mock
+```
+**Running in Production Mode**
+To run with the real Alpha Vantage API, set your API key and activate the `prod` profile:
+
+```bash
+ALPHA_VANTAGE_API_KEY=your_key_here mvn spring-boot:run -Dspring-boot.run.profiles=prod
+```
+
+The following stock symbols are available in mock mode:
+
+| Symbol | Company         |
+|--------|-----------------|
+| AAPL   | Apple Inc.      |
+| GOOGL  | Alphabet Inc.   |
+| MSFT   | Microsoft Corp. |
+| AMZN   | Amazon.com Inc. |
+| TSLA   | Tesla Inc.      |
+
+**Limitations**
+
+- `POST /api/v1/stocks/favorites` does not persist data in mock mode.
+- Only the symbols listed above are supported. Requesting any other symbol will return an error.
+
+
 ### Verify the Application is Running
 
 The application will start on `http://localhost:8082` (port configurable in `application.properties`)
